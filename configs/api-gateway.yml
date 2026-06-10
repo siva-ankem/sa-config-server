@@ -1,0 +1,12 @@
+# Configuration for api-gateway service
+# Place profiles here: api-gateway-dev.yml, api-gateway-prod.yml, etc.
+
+server:
+  port: 8763
+
+logging:
+  level:
+    root: INFO
+    com.sa: DEBUG
+
+# Add gateway-specific configurations here

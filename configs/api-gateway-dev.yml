@@ -1,0 +1,33 @@
+# Development profile for API Gateway
+
+logging:
+  level:
+    root: DEBUG
+    com.sa: DEBUG
+    org.springframework.cloud: DEBUG
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: user-service-dev
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/users/**
+          filters:
+            - StripPrefix=1
+        - id: product-service-dev
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/products/**
+          filters:
+            - StripPrefix=1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always

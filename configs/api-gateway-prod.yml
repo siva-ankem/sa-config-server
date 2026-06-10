@@ -1,0 +1,32 @@
+# Production profile for API Gateway
+
+logging:
+  level:
+    root: WARN
+    com.sa: INFO
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: user-service-prod
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/api/users/**
+          filters:
+            - StripPrefix=1
+        - id: product-service-prod
+          uri: lb://PRODUCT-SERVICE
+          predicates:
+            - Path=/api/products/**
+          filters:
+            - StripPrefix=1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized

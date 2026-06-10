@@ -1,0 +1,12 @@
+# Development profile for Eureka Server
+
+logging:
+  level:
+    root: DEBUG
+    com.netflix.eureka: DEBUG
+
+eureka:
+  server:
+    enableSelfPreservation: false
+    renewalPercentThreshold: 0.85
+    shouldUseReadOnlyResponseCache: false

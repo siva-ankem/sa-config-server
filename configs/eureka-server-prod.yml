@@ -1,0 +1,12 @@
+# Production profile for Eureka Server
+
+logging:
+  level:
+    root: WARN
+    com.netflix.eureka: WARN
+
+eureka:
+  server:
+    enableSelfPreservation: true
+    renewalPercentThreshold: 0.85
+    shouldUseReadOnlyResponseCache: true
